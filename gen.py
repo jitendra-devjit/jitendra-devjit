@@ -67,7 +67,7 @@ card('clinic','🏥','Clinic System','PRIVATE · DEMO',['Online appointment book
 card('cafe','☕','Cafe Template','PRIVATE · DEMO',['Ek JSON badlo, naya cafe ready','Menu, bookings, cake orders','Admin panel'],'React · Tailwind · Express · MongoDB','#ffb000')
 card('needykit','🧰','needykit','OPEN SOURCE →',['Tools, skills, plugins, repos','Sab ek searchable dashboard me'],'HTML · MIT',P)
 card('reel','🎬','reel-maker','PUBLIC →',['Faceless Hinglish tech reels','Local web app'],'Python','#a78bfa')
-card('chat','💬','Chat App','PUBLIC →',['Real-time chat','Alag frontend aur backend'],'MERN · Socket.io','#ff6b6b')
+card('chat','💬','Adda Chat','LIVE DEMO →',['Group chats, read receipts','Voice + video calls (WebRTC)','Voice notes, files, themes'],'MERN · Socket.io · WebRTC','#ff6b6b')
 foot="<text class='p' x='450' y='62' text-anchor='middle' font-size='34' font-weight='800' fill='#00ff9c' "+F+">LET'S BUILD SOMETHING ⚡</text><rect class='l' x='150' y='88' width='600' height='4' rx='2' fill='#ff2bd6'/>"
 open('assets/footer.svg','w').write(svg(900,120,foot,"@keyframes p{50%{opacity:.55}}.p{animation:p 2s ease-in-out infinite}@keyframes l{50%{transform:scaleX(.3)}}.l{transform-origin:450px 90px;animation:l 3s ease-in-out infinite}"))
 gh='https://github.com/jitendra-devjit/'
@@ -85,7 +85,7 @@ md=f'''<div align="center">
 {img('cafe','Cafe website template with admin panel')}
 {img('needykit','needykit: searchable tools dashboard','needykit')}
 {img('reel','reel-maker: faceless Hinglish reels','reel-maker')}
-{img('chat','Real-time chat app, MERN and Socket.io','chatApp_frontend')}
+<a href="https://chat-app-frontend-gamma-rust.vercel.app"><img src="assets/chat.svg" width="49%" alt="Adda chat app, live demo" /></a>
 
 <img src="assets/footer.svg" width="100%" alt="Let's build something" />
 
