@@ -119,8 +119,24 @@ qa=[('Who are you?','I am Jitendra Devatwal, a Full Stack Developer (MERN) from 
 ('Have you used AI in a project?','Yes. My clinic booking app has an AI assistant that books and cancels appointments, answers health FAQs and takes Hindi or English voice input.'),
 ('Do you have work experience?','Yes. As a Full Stack Developer Intern at Atulit Baldhama Digital Solutions, Jaipur, I built Airvow, a 7-module React Native app that is live on Google Play.'),
 ('What did you study?','B.Tech in Computer Science (Full Stack Web Development) from JECRC University, Jaipur, 2022 to 2026.'),
-('How can I contact you?','Email: jitendradevatwal144@gmail.com or [LinkedIn](https://linkedin.com/in/jitendra-devatwal).')]
-faq='\n'.join('<details>\n<summary><b>'+q+'</b></summary>\n<br>\n\n'+a+'\n\n</details>' for q,a in qa)
+('How can I contact you?','Email me at jitendradevatwal144@gmail.com or message me on LinkedIn.')]
+import textwrap
+out=[]
+for i,((q,a),c) in enumerate(zip(qa,[G,B,P,Y,C,R]),1):
+    b=f"<rect x='2' y='2' width='896' height='60' rx='11' fill='{BAR}'/><rect x='2' y='14' width='5' height='36' rx='2.5' fill='{c}'/>"
+    b+=rich(30,40,[('➜ ',G),('~ ',B),('ask ',MUTED),('"'+q+'"',FG)],22)
+    b+=f"<rect x='776' y='15' width='100' height='34' rx='17' fill='{c}' fill-opacity='.14' stroke='{c}' stroke-opacity='.6'/>"+t(826,38,'run ▸',17,c,M,"text-anchor='middle'")
+    b+=f"<rect class='run' pathLength='1000' x='1' y='1' width='898' height='62' rx='12' fill='none' stroke='{c}' stroke-width='2' style='animation-delay:{i*.6}s'/>"
+    save(f'q{i}',64,b)
+    lines=textwrap.wrap(a,62)
+    h=52+len(lines)*34
+    b=f"<rect x='28' y='24' width='4' height='{h-48}' rx='2' fill='{c}'/>"
+    for n,l in enumerate(lines): b+=show(.1+n*.25,t(52,47+n*34,l,21,FG,M))
+    save(f'a{i}',h,b)
+    d=f'<details>\n<summary><picture><img align="middle" width="94%" src="assets/q{i}-r4.svg" alt="{q}" /></picture></summary>\n<br>\n<p align="center"><img width="94%" src="assets/a{i}-r4.svg" alt="{a}" /></p>\n'
+    if i==6: d+='<p align="center"><a href="mailto:jitendradevatwal144@gmail.com">Email</a> · <a href="https://linkedin.com/in/jitendra-devatwal">LinkedIn</a></p>\n'
+    out.append(d+'</details>')
+faq='\n'.join(out)
 md='\n\n'.join([
  img('header','Jitendra Devatwal, Full Stack Developer (MERN), React Native and AI integration'),
  '<p align="center">'+link('https://linkedin.com/in/jitendra-devatwal','LinkedIn')+' · '+link(mail,'Email')+'</p>',
