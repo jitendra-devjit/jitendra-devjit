@@ -8,6 +8,15 @@
 
 ---
 
+```bash
+jitendra@jaipur:~$ ./boot_developer.sh
+[ OK ] Loading MERN stack ............ done
+[ OK ] Mounting React Native ......... done
+[ OK ] Injecting chai ................ 100%
+[ OK ] Bugs found .................... shhh, they are features
+>>> SYSTEM READY. Let's ship something.
+```
+
 ### 👨‍💻 `about.js`
 
 ```js
@@ -16,7 +25,7 @@ const jitendra = {
   stack: ["MongoDB", "Express", "React", "Node.js"],
   mobile: ["React Native", "Expo"],
   education: "B.Tech CSE (Full Stack Web Dev), JECRC University",
-  currentlyGrinding: "DSA in C++",
+  currentlyBuilding: ["Rent Manager"],
   motto: "Ship it, then make it beautiful."
 };
 ```
@@ -29,13 +38,53 @@ const jitendra = {
 
 ### 🚀 Featured Builds
 
-| Project | Kya karta hai | Tech |
-|---|---|---|
-| 🧰 [**needykit**](https://github.com/jitendra-devjit/needykit) | Tools, skills, plugins aur repos ek searchable dashboard me | HTML |
-| 🎬 [**reel-maker**](https://github.com/jitendra-devjit/reel-maker) | Faceless Hinglish tech reels banane wala local web app | Python |
-| 💬 **Chat App** ([frontend](https://github.com/jitendra-devjit/chatApp_frontend) · [backend](https://github.com/jitendra-devjit/chatApp_backend)) | Real-time chat | MERN + Socket.io |
-| 🧠 [**life-with-ai**](https://github.com/jitendra-devjit/life-with-ai) | Gamified AI-powered learning & productivity platform | MERN |
-| 🧩 [**DSA-Grind-2026**](https://github.com/jitendra-devjit/DSA-Grind-2026) | Daily DSA practice | C++ |
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>🏪 Shop Rent Manager</h3>
+<code>🔒 private</code>
+<p>Dukaan ka kiraya, bijli aur khata ek app me.</p>
+<ul><li>WhatsApp statements</li><li>Meter photos, reports, reminders</li><li>UPI payment page</li></ul>
+<sub><b>React · Express · MongoDB</b></sub>
+</td>
+<td width="50%" valign="top">
+<h3>🏥 Clinic System</h3>
+<code>🔒 private · demo</code>
+<p>Doctor clinic ki website aur live queue.</p>
+<ul><li>Online appointment booking</li><li>Staff dashboard + waiting-room TV screen</li><li>AI chat assistant</li></ul>
+<sub><b>React · Node · MongoDB · Gemini</b></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>☕ Cafe Website Template</h3>
+<code>🔒 private · demo</code>
+<p>Ek JSON file badlo, naya cafe ready.</p>
+<ul><li>Menu, bookings, cake orders</li><li>WhatsApp forms with retry queue</li><li>Admin panel</li></ul>
+<sub><b>React · Tailwind · Express · MongoDB</b></sub>
+</td>
+<td width="50%" valign="top">
+<h3>🧰 needykit</h3>
+<code>🌍 open source</code>
+<p>Tools, skills, plugins aur repos ek searchable dashboard me.</p>
+<sub><b>HTML · MIT</b></sub><br/><a href="https://github.com/jitendra-devjit/needykit">→ Code dekho</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>🎬 reel-maker</h3>
+<code>🌍 public</code>
+<p>Faceless Hinglish tech reels banane wala local web app.</p>
+<sub><b>Python</b></sub><br/><a href="https://github.com/jitendra-devjit/reel-maker">→ Code dekho</a>
+</td>
+<td width="50%" valign="top">
+<h3>💬 Chat App</h3>
+<code>🌍 public</code>
+<p>Real-time chat, alag frontend aur backend.</p>
+<sub><b>MERN · Socket.io</b></sub><br/><a href="https://github.com/jitendra-devjit/chatApp_frontend">→ Frontend</a> · <a href="https://github.com/jitendra-devjit/chatApp_backend">→ Backend</a>
+</td>
+</tr>
+</table>
 
 ### 📊 GitHub Pulse
 
