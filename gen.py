@@ -1,74 +1,131 @@
-import html, os, base64
+import html, json, base64
 E=html.escape
-BG='#0d1117';LINE='#30363d';FG='#e6edf3';MUTED='#9da7b3';A='#3fb950'
+BG='#0d1117';BAR='#161b22';LINE='#30363d';FG='#e6edf3';MUTED='#9da7b3'
+G='#3fb950';P='#a371f7';B='#58a6ff';Y='#d29922';C='#39c5cf';R='#f78166'
 S="font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'"
 M="font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'"
-CSS="@keyframes b{50%{opacity:0}}.c{animation:b 1s steps(1) infinite}"
+CSS="""@keyframes blink{50%{opacity:0}}.cur{animation:blink 1s steps(1) infinite}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.in{animation:in .5s ease-out both}
+@keyframes run{to{stroke-dashoffset:-1000}}.run{stroke-dasharray:140 860;animation:run 5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}.dash{stroke-dasharray:6 6;animation:dash 1s linear infinite}
+@keyframes pulse{50%{opacity:.35}}.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}.draw{stroke-dasharray:1000;animation:draw 3s ease-out both}"""
+
 def t(x,y,s,size,fill=FG,font=S,extra=''):
     return f"<text x='{x}' y='{y}' font-size='{size}' fill='{fill}' {font} {extra}>{E(s)}</text>"
+def rich(x,y,parts,size):
+    inner=''.join(f"<tspan fill='{c}'>{E(s)}</tspan>" for s,c in parts)
+    return f"<text x='{x}' y='{y}' font-size='{size}' {M} xml:space='preserve'>{inner}</text>"
+def show(delay,body):
+    return f"<g class='in' style='animation-delay:{delay}s'>{body}</g>"
 def save(name,h,body):
-    open(f'assets/{name}-r3.svg','w').write(f"<svg xmlns='http://www.w3.org/2000/svg' width='900' height='{h}' viewBox='0 0 900 {h}'><style>{CSS}</style><rect x='1' y='1' width='898' height='{h-2}' rx='10' fill='{BG}' stroke='{LINE}' stroke-width='1.5'/>{body}</svg>")
+    open(f'assets/{name}-r4.svg','w').write(f"<svg xmlns='http://www.w3.org/2000/svg' width='900' height='{h}' viewBox='0 0 900 {h}'><style>{CSS}</style><rect x='1' y='1' width='898' height='{h-2}' rx='12' fill='{BG}' stroke='{LINE}' stroke-width='1.5'/>{body}</svg>")
+def window(title):
+    dots=''.join(f"<circle cx='{26+i*20}' cy='20' r='6' fill='{c}'/>" for i,c in enumerate(['#ff5f57','#febc2e','#28c840']))
+    return f"<path d='M2 38V13Q2 2 13 2H887Q898 2 898 13V38Z' fill='{BAR}'/>"+dots+t(450,25,title,13,MUTED,M,"text-anchor='middle'")
 
-# header
-b=t(40,78,'Jitendra Devatwal',46,extra="font-weight='700'")
-b+=t(40,118,'Full Stack Developer (MERN) · React Native · AI Integration',22,A,M)
-b+=t(40,158,'Web and mobile products end to end: UI, API, database, deploy.',21,MUTED)
-b+=f"<text x='40' y='196' font-size='17' fill='{MUTED}' {M}>$ currently: rent management system for real shops <tspan class='c' fill='{A}'>&#9608;</tspan></text>"
-save('header',224,b)
+# header: a terminal that types itself, plus a request flowing through the stack
+def cmd(y,c): return rich(36,y,[('➜ ',G),('~ ',B),(c,MUTED)],15)
+b=window('jitendra@jaipur: ~')
+b+=show(.2,cmd(70,'whoami'))+show(.6,t(36,114,'Jitendra Devatwal',42,extra="font-weight='700'"))
+b+=show(1.1,cmd(152,'cat role.txt'))+show(1.5,t(36,180,'Full Stack Developer (MERN) · React Native · AI Integration',17,G,M))
+b+=show(2.0,cmd(216,'cat now.txt'))+show(2.4,rich(36,244,[('building a rent management system for real shops ',FG),('',FG)],16))
+b+=show(2.9,rich(36,280,[('➜ ',G),('~ ',B)],15)+f"<rect class='cur' x='76' y='267' width='9' height='17' fill='{G}'/>")
+path='M785 76 V 270'
+b+=f"<path class='dash' d='{path}' stroke='{LINE}' stroke-width='2' fill='none'/>"
+for k in range(2):
+    b+=f"<circle r='5' fill='{G}'><animateMotion dur='2.4s' begin='{k*1.2}s' repeatCount='indefinite' path='{path}'/></circle>"
+for i,(lab,c) in enumerate([('UI',B),('API',G),('DATABASE',Y),('DEPLOY',P)]):
+    y=62+i*60
+    b+=f"<rect x='715' y='{y}' width='140' height='36' rx='8' fill='{BAR}' stroke='{c}' stroke-width='1.5'/>"+t(785,y+23,lab,13,FG,M,"text-anchor='middle'")
+save('header',304,b)
 
-# projects: screenshot on the left, details on the right
-def project(name,title,status,lines,stack):
+# projects: screenshot inside a browser window, details on the right
+def chips(x,y,items,c):
+    out=''
+    for s in items:
+        w=int(len(s)*7.6)+18
+        out+=f"<rect x='{x}' y='{y}' width='{w}' height='24' rx='12' fill='{c}' fill-opacity='.12' stroke='{c}' stroke-opacity='.5'/>"+t(x+w/2,y+16,s,12.5,FG,M,"text-anchor='middle'")
+        x+=w+8
+    return out
+
+def project(num,name,url,title,status,c,lines,stack):
     data=base64.b64encode(open(f'assets/shot-{name}.jpg','rb').read()).decode()
-    b=f"<clipPath id='r'><rect x='14' y='14' width='308' height='202' rx='7'/></clipPath><image x='14' y='14' width='308' height='202' preserveAspectRatio='xMidYMid meet' clip-path='url(#r)' href='data:image/jpeg;base64,{data}'/><rect x='14' y='14' width='308' height='202' rx='7' fill='none' stroke='{LINE}'/>"
-    b+=t(346,48,title,25,extra="font-weight='700'")+t(346,76,status,14,A,M)
-    for i,l in enumerate(lines): b+=t(346,112+i*27,l,17,MUTED)
-    b+=t(346,204,stack,13,FG,M)
-    save(name,230,b)
+    b=f"<rect x='12' y='10' width='316' height='230' rx='9' fill='{BAR}' stroke='{LINE}'/>"
+    b+=''.join(f"<circle cx='{25+i*12}' cy='21' r='3.5' fill='{d}'/>" for i,d in enumerate(['#ff5f57','#febc2e','#28c840']))
+    b+=f"<rect x='66' y='14' width='252' height='14' rx='7' fill='{BG}'/>"+t(192,24.5,url,9.5,MUTED,M,"text-anchor='middle'")
+    b+=f"<clipPath id='s'><rect x='13' y='32' width='314' height='207' rx='6'/></clipPath><image x='13' y='32' width='314' height='207' preserveAspectRatio='xMidYMid slice' clip-path='url(#s)' href='data:image/jpeg;base64,{data}'/>"
+    b+=t(352,46,title,24,extra="font-weight='700'")
+    b+=f"<circle class='pulse' cx='357' cy='68' r='4' fill='{c}'/>"+t(369,73,status,13.5,c,M)
+    b+=t(876,73,num,30,c,M,"text-anchor='end' fill-opacity='.35' font-weight='700'")
+    for i,l in enumerate(lines): b+=show(.3+i*.35,f"<path d='M353 {103+i*29}l6 5-6 5' fill='none' stroke='{c}' stroke-width='2'/>"+t(370,113+i*29,l,16.5,MUTED))
+    b+=chips(352,200,stack,c)
+    b+=f"<rect class='run' pathLength='1000' x='1' y='1' width='898' height='248' rx='12' fill='none' stroke='{c}' stroke-width='2.5'/>"
+    save(name,250,b)
 
-project('clinic','Clinic Booking + AI Assistant','private repo  ·  live demo',['AI books and cancels visits with LLM tool calling','RAG for health FAQs, Hindi/English voice input','Live patient queue and role-based dashboard'],'React · Express · MongoDB · Gemini · Groq')
-project('konnect','Konnect · Realtime Chat','public  ·  live demo',['1:1 and group chat, receipts, reactions, search','Voice/video calls and screen sharing (WebRTC)','JWT auth, rate limiting, direct media uploads'],'React · Express · Socket.IO · WebRTC · Cloudinary')
-project('rent','Shop Rent Manager','private  ·  in real use',['Electricity bills from meter readings','Rent and electricity tracked separately','Owner and tenant portals, backups, tests'],'React · Node.js · Express · MongoDB · JWT')
-project('cafe','Cafe Website + Admin Panel','private repo  ·  live demo',['New cafe site from a single JSON file','Table booking, cake orders, WhatsApp alerts','Offline retry queue and order-tracking admin'],'React · Tailwind · Express · MongoDB · JWT')
-project('needykit','needykit · Developer Tools Hub','public  ·  live',['Claude Code agents collect tools from reels','Researched and added to a searchable dashboard','Friends contribute to the same list through Git'],'Python · HTML · Claude Code · FFmpeg')
-project('reel','Reel Maker · AI Video App','public  ·  runs locally',['45-65 second Hinglish reels about tech tools','Researches, scripts, reviews, waits for approval','Adds voiceover, captions and motion graphics'],'Python · Remotion · Whisper · FFmpeg · ElevenLabs')
+project('01','clinic','clinic-demo-dusky-zeta.vercel.app','Clinic Booking + AI Assistant','private repo · live demo',G,['AI books and cancels visits with LLM tool calling','RAG for health FAQs, Hindi/English voice input','Live patient queue and role-based dashboard'],['React','Express','MongoDB','Gemini','Groq'])
+project('02','konnect','chat-app-frontend-gamma-rust.vercel.app','Konnect · Realtime Chat','public · live demo',P,['1:1 and group chat, receipts, reactions, search','Voice/video calls and screen sharing (WebRTC)','JWT auth, rate limiting, direct media uploads'],['React','Express','Socket.IO','WebRTC','Cloudinary'])
+project('03','rent','owner + tenant portals','Shop Rent Manager','private · in real use',B,['Electricity bills from meter readings','Rent and electricity tracked separately','Owner and tenant portals, backups, tests'],['React','Node.js','Express','MongoDB','JWT'])
+project('04','cafe','cafe-website-beryl.vercel.app','Cafe Website + Admin Panel','private repo · live demo',Y,['New cafe site from a single JSON file','Table booking, cake orders, WhatsApp alerts','Offline retry queue and order-tracking admin'],['React','Tailwind','Express','MongoDB','JWT'])
+project('05','needykit','jitendra-devjit.github.io/needykit','needykit · Developer Tools Hub','public · live',C,['Claude Code agents collect tools from reels','Researched and added to a searchable dashboard','Friends contribute to the same list through Git'],['Python','HTML','Claude Code','FFmpeg'])
+project('06','reel','runs on localhost','Reel Maker · AI Video App','public · runs locally',R,['45-65 second Hinglish reels about tech tools','Researches, scripts, reviews, waits for approval','Adds voiceover, captions and motion graphics'],['Python','Remotion','Whisper','FFmpeg','ElevenLabs'])
 
-# experience
-b=t(32,46,'Full Stack Developer Intern',23,extra="font-weight='700'")
-b+=t(868,46,'Apr 2026 – Jul 2026',15,MUTED,M,"text-anchor='end'")
-b+=t(32,76,'Atulit Baldhama Digital Solutions Pvt. Ltd. · Jaipur',17,A,M)
-for i,l in enumerate(['Built Airvow, a 7-module React Native app, live on Google Play','Node.js + Express REST APIs between the app and SQL Server','Offline-first storage with SQLite, synced with the backend']):
-    b+=t(32,112+i*28,'- '+l,18,MUTED)
-save('experience',196,b)
+# experience as a git history
+b=window('git log --graph')
+b+=t(36,72,'Full Stack Developer Intern',22,extra="font-weight='700'")+t(864,72,'Apr 2026 – Jul 2026',14,MUTED,M,"text-anchor='end'")
+b+=t(36,98,'Atulit Baldhama Digital Solutions Pvt. Ltd. · Jaipur',15,G,M)
+b+=f"<path class='draw' d='M46 122 V 221' stroke='{P}' stroke-width='2.5' fill='none'/>"
+for i,(kind,c,msg) in enumerate([('feat(app):',G,'Airvow, a 7-module React Native app, live on Google Play'),('feat(api):',B,'Node.js + Express REST APIs on top of SQL Server'),('feat(offline):',Y,'SQLite storage kept in sync with the backend'),('fix:',R,'production issues, plus testing and release cycles')]):
+    y=126+i*31
+    b+=show(.3+i*.5,f"<circle cx='46' cy='{y}' r='6' fill='{BG}' stroke='{c}' stroke-width='2.5'/>"+rich(68,y+5,[(kind+' ',c),(msg,MUTED)],15))
+save('experience',246,b)
 
-# tools and stack
-b=''
-for i,(k,v) in enumerate([('frontend','React, Tailwind CSS, Vite, React Router, Framer Motion'),('backend','Node.js, Express, REST APIs, Socket.IO, WebRTC'),('ai','Gemini, Groq, tool calling, RAG, vector search'),('security','JWT, RBAC, Bcrypt, Google Sign-In, rate limiting'),('data','MongoDB, MySQL, SQL Server, SQLite'),('mobile','React Native, Expo'),('languages','JavaScript, TypeScript, C++, SQL'),('deploy','Vercel, Render, GitHub Actions')]):
-    y=46+i*34
-    b+=t(32,y,k,17,A,M)+t(200,y,v,18,FG,M)
-save('stack',312,b)
+# stack as a JSON file
+rows=[('frontend',['React','Tailwind CSS','Vite','React Router','Framer Motion']),('backend',['Node.js','Express','REST','Socket.IO','WebRTC']),('ai',['Gemini','Groq','tool calling','RAG','vector search']),('security',['JWT','RBAC','Bcrypt','Google Sign-In','rate limiting']),('data',['MongoDB','MySQL','SQL Server','SQLite']),('mobile',['React Native','Expo']),('languages',['JavaScript','TypeScript','C++','SQL']),('deploy',['Vercel','Render','GitHub Actions'])]
+b=window('stack.json')
+def code(n,y,parts): return t(46,y,str(n),14,'#484f58',M,"text-anchor='end'")+rich(66,y,parts,15)
+b+=code(1,68,[('{',FG)])
+for i,(k,v) in enumerate(rows):
+    parts=[('  ',FG),(json.dumps(k),B),(': [',FG)]
+    for j,s in enumerate(v):
+        parts.append((json.dumps(s),G))
+        if j<len(v)-1: parts.append((', ',FG))
+    parts.append((']' if i==len(rows)-1 else '],',FG))
+    b+=show(.15*i,code(i+2,68+(i+1)*26,parts))
+b+=code(len(rows)+2,68+(len(rows)+1)*26,[('}',FG)])
+save('stack',326,b)
 
-img=lambda n,a:f'<img src="assets/{n}-r3.svg" width="100%" alt="{a}" />'
+# footer
+b=t(450,44,'Have an idea? Let’s build it.',24,extra="font-weight='700' text-anchor='middle'")
+b+=f"<text x='450' y='74' font-size='14' text-anchor='middle' {M} xml:space='preserve'><tspan fill='{G}'>➜ </tspan><tspan fill='{B}'>~ </tspan><tspan fill='{MUTED}'>git commit -m &quot;hello, Jitendra&quot; </tspan><tspan class='cur' fill='{G}'>&#9608;</tspan></text>"
+b+=f"<path class='dash' d='M40 44 H 250 M 650 44 H 860' stroke='{G}' stroke-width='2' fill='none'/>"
+save('footer',96,b)
+
+img=lambda n,a:f'<img src="assets/{n}-r4.svg" width="100%" alt="{a}" />'
 link=lambda u,x:f'<a href="{u}">{x}</a>'
 demo='https://clinic-demo-dusky-zeta.vercel.app'
 chat='https://chat-app-frontend-gamma-rust.vercel.app'
 cafe='https://cafe-website-beryl.vercel.app'
 kit='https://jitendra-devjit.github.io/needykit/'
 gh='https://github.com/jitendra-devjit/'
+mail='mailto:jitendradevatwal144@gmail.com'
+def head(s): return '### '+chr(96)+s+chr(96)
 def block(n,alt,url,links):
     card=img(n,alt)
     if url: card=link(url,card)
-    return card+('\n<sub>'+' · '.join(link(u,x) for x,u in links)+'</sub>' if links else '')
+    return card+('\n<p align="right"><sub>'+' · '.join(link(u,x) for x,u in links)+'</sub></p>' if links else '')
 md='\n\n'.join([
  img('header','Jitendra Devatwal, Full Stack Developer (MERN), React Native and AI integration'),
- '[LinkedIn](https://linkedin.com/in/jitendra-devatwal) · [Email](mailto:jitendradevatwal144@gmail.com)',
- '### Experience',img('experience','Full Stack Developer Intern at Atulit Baldhama Digital Solutions, built Airvow'),
- '### Projects',
- block('clinic','Clinic booking platform with AI assistant',demo,[('Live demo',demo)]),
- block('konnect','Konnect realtime chat',chat,[('Live demo',chat),('Frontend code',gh+'chatApp_frontend'),('Backend code',gh+'chatApp_backend')]),
+ '<p align="center">'+link('https://linkedin.com/in/jitendra-devatwal','LinkedIn')+' · '+link(mail,'Email')+'</p>',
+ head('~/experience'),img('experience','Full Stack Developer Intern at Atulit Baldhama Digital Solutions, built Airvow'),
+ head('~/projects'),
+ block('clinic','Clinic booking platform with AI assistant',demo,[('Live demo ↗',demo)]),
+ block('konnect','Konnect realtime chat',chat,[('Live demo ↗',chat),('Frontend code',gh+'chatApp_frontend'),('Backend code',gh+'chatApp_backend')]),
  block('rent','Shop Rent Manager',None,[]),
- block('cafe','Cafe website with admin panel',cafe,[('Live demo',cafe)]),
- block('needykit','needykit developer tools dashboard',kit,[('Live',kit),('Code',gh+'needykit')]),
+ block('cafe','Cafe website with admin panel',cafe,[('Live demo ↗',cafe)]),
+ block('needykit','needykit developer tools dashboard',kit,[('Live ↗',kit),('Code',gh+'needykit')]),
  block('reel','Reel Maker AI video app',gh+'reel-maker',[('Code',gh+'reel-maker')]),
- '### Stack',img('stack','Tech stack'),
- '### Education','B.Tech, Computer Science (Full Stack Web Development) · JECRC University, Jaipur · 2022 – 2026 · CGPA 8.0/10'])+'\n'
+ head('~/stack'),img('stack','Tech stack'),
+ head('~/education'),'B.Tech, Computer Science (Full Stack Web Development) · JECRC University, Jaipur · 2022 – 2026 · CGPA 8.0/10',
+ link(mail,img('footer','Have an idea? Email me'))])+'\n'
 open('README.md','w').write(md)
