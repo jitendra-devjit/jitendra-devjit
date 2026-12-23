@@ -13,7 +13,7 @@ def save(name,h,body):
 b=t(40,78,'Jitendra Devatwal',46,extra="font-weight='700'")
 b+=t(40,118,'Full Stack Developer (MERN) · React Native · AI Integration',22,A,M)
 b+=t(40,158,'Web and mobile products end to end: UI, API, database, deploy.',21,MUTED)
-b+=t(40,196,'$ currently: rent management system for real shops',17,MUTED,M)+f"<rect class='c' x='560' y='181' width='10' height='18' fill='{A}'/>"
+b+=f"<text x='40' y='196' font-size='17' fill='{MUTED}' {M}>$ currently: rent management system for real shops <tspan class='c' fill='{A}'>&#9608;</tspan></text>"
 save('header',224,b)
 
 def node(x,y,label,w=150,hi=False):
