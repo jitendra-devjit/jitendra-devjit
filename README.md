@@ -5,46 +5,35 @@
 ### `~/ask-me`
 
 <details>
-<summary><b>Who are you?</b></summary>
+<summary><picture><img align="middle" width="94%" src="assets/q1-r4.svg" alt="Who are you?" /></picture></summary>
 <br>
-
-I am Jitendra Devatwal, a Full Stack Developer (MERN) from Jaipur. I also work with React Native and AI integration.
-
+<p align="center"><img width="94%" src="assets/a1-r4.svg" alt="I am Jitendra Devatwal, a Full Stack Developer (MERN) from Jaipur. I also work with React Native and AI integration." /></p>
 </details>
 <details>
-<summary><b>What tech do you work with?</b></summary>
+<summary><picture><img align="middle" width="94%" src="assets/q2-r4.svg" alt="What tech do you work with?" /></picture></summary>
 <br>
-
-React, React Native (Expo), Node.js, Express, MongoDB, SQL Server, Socket.IO, WebRTC and Tailwind CSS. Languages: JavaScript, TypeScript, C++, SQL.
-
+<p align="center"><img width="94%" src="assets/a2-r4.svg" alt="React, React Native (Expo), Node.js, Express, MongoDB, SQL Server, Socket.IO, WebRTC and Tailwind CSS. Languages: JavaScript, TypeScript, C++, SQL." /></p>
 </details>
 <details>
-<summary><b>Have you used AI in a project?</b></summary>
+<summary><picture><img align="middle" width="94%" src="assets/q3-r4.svg" alt="Have you used AI in a project?" /></picture></summary>
 <br>
-
-Yes. My clinic booking app has an AI assistant that books and cancels appointments, answers health FAQs and takes Hindi or English voice input.
-
+<p align="center"><img width="94%" src="assets/a3-r4.svg" alt="Yes. My clinic booking app has an AI assistant that books and cancels appointments, answers health FAQs and takes Hindi or English voice input." /></p>
 </details>
 <details>
-<summary><b>Do you have work experience?</b></summary>
+<summary><picture><img align="middle" width="94%" src="assets/q4-r4.svg" alt="Do you have work experience?" /></picture></summary>
 <br>
-
-Yes. As a Full Stack Developer Intern at Atulit Baldhama Digital Solutions, Jaipur, I built Airvow, a 7-module React Native app that is live on Google Play.
-
+<p align="center"><img width="94%" src="assets/a4-r4.svg" alt="Yes. As a Full Stack Developer Intern at Atulit Baldhama Digital Solutions, Jaipur, I built Airvow, a 7-module React Native app that is live on Google Play." /></p>
 </details>
 <details>
-<summary><b>What did you study?</b></summary>
+<summary><picture><img align="middle" width="94%" src="assets/q5-r4.svg" alt="What did you study?" /></picture></summary>
 <br>
-
-B.Tech in Computer Science (Full Stack Web Development) from JECRC University, Jaipur, 2022 to 2026.
-
+<p align="center"><img width="94%" src="assets/a5-r4.svg" alt="B.Tech in Computer Science (Full Stack Web Development) from JECRC University, Jaipur, 2022 to 2026." /></p>
 </details>
 <details>
-<summary><b>How can I contact you?</b></summary>
+<summary><picture><img align="middle" width="94%" src="assets/q6-r4.svg" alt="How can I contact you?" /></picture></summary>
 <br>
-
-Email: jitendradevatwal144@gmail.com or [LinkedIn](https://linkedin.com/in/jitendra-devatwal).
-
+<p align="center"><img width="94%" src="assets/a6-r4.svg" alt="Email me at jitendradevatwal144@gmail.com or message me on LinkedIn." /></p>
+<p align="center"><a href="mailto:jitendradevatwal144@gmail.com">Email</a> · <a href="https://linkedin.com/in/jitendra-devatwal">LinkedIn</a></p>
 </details>
 
 ### `~/experience`
