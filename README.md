@@ -1,18 +1,19 @@
-<div align="center">
+<img src="assets/header.svg" width="100%" alt="Jitendra Devatwal, Full Stack Developer (MERN) and React Native" />
 
-<img src="assets/hero.svg" width="100%" alt="Jitendra Devatwal, MERN Stack Developer" />
+### Selected work
 
-<img src="assets/arcade.svg" width="100%" alt="Snake eating my tech stack" />
+<a href="https://chat-app-frontend-gamma-rust.vercel.app"><img src="assets/adda.svg" width="100%" alt="Adda realtime chat, live demo" /></a>
 
-## ⚡ FEATURED BUILDS ⚡
+<sub>Source: <a href="https://github.com/jitendra-devjit/chatApp_frontend">frontend</a> · <a href="https://github.com/jitendra-devjit/chatApp_backend">backend</a></sub>
 
-<img src="assets/rent.svg" width="49%" alt="Shop Rent Manager: rent, bills, WhatsApp statements" />
-<img src="assets/clinic.svg" width="49%" alt="Clinic System: booking, queue screen, AI chat" />
-<img src="assets/cafe.svg" width="49%" alt="Cafe website template with admin panel" />
-<a href="https://github.com/jitendra-devjit/needykit"><img src="assets/needykit.svg" width="49%" alt="needykit: searchable tools dashboard" /></a>
-<a href="https://github.com/jitendra-devjit/reel-maker"><img src="assets/reel.svg" width="49%" alt="reel-maker: faceless Hinglish reels" /></a>
-<a href="https://chat-app-frontend-gamma-rust.vercel.app"><img src="assets/chat.svg" width="49%" alt="Adda chat app, live demo" /></a>
+<img src="assets/rent.svg" width="100%" alt="Shop Rent Manager architecture" />
 
-<img src="assets/footer.svg" width="100%" alt="Let's build something" />
+<img src="assets/clinic.svg" width="100%" alt="Clinic booking system architecture" />
 
-</div>
+<img src="assets/cafe.svg" width="100%" alt="Config-driven cafe websites architecture" />
+
+**Also:** [needykit](https://github.com/jitendra-devjit/needykit), a searchable dashboard of developer tools · [reel-maker](https://github.com/jitendra-devjit/reel-maker), a Python app for short videos
+
+### Stack
+
+<img src="assets/stack.svg" width="100%" alt="Tech stack" />
