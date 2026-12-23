@@ -2,6 +2,8 @@
 
 <p align="center"><a href="https://linkedin.com/in/jitendra-devatwal">LinkedIn</a> · <a href="mailto:jitendradevatwal144@gmail.com">Email</a></p>
 
+<p align="center"><a href="Jitendra_Devatwal_Resume.pdf"><img src="assets/resume-r4.svg" width="260" alt="View my resume (PDF)" /></a></p>
+
 ### `~/ask-me`
 
 <details>
