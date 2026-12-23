@@ -114,9 +114,17 @@ def block(n,alt,url,links):
     card=img(n,alt)
     if url: card=link(url,card)
     return card+('\n<p align="right"><sub>'+' · '.join(link(u,x) for x,u in links)+'</sub></p>' if links else '')
+qa=[('Who are you?','I am Jitendra Devatwal, a Full Stack Developer (MERN) from Jaipur. I also work with React Native and AI integration.'),
+('What tech do you work with?','React, React Native (Expo), Node.js, Express, MongoDB, SQL Server, Socket.IO, WebRTC and Tailwind CSS. Languages: JavaScript, TypeScript, C++, SQL.'),
+('Have you used AI in a project?','Yes. My clinic booking app has an AI assistant that books and cancels appointments, answers health FAQs and takes Hindi or English voice input.'),
+('Do you have work experience?','Yes. As a Full Stack Developer Intern at Atulit Baldhama Digital Solutions, Jaipur, I built Airvow, a 7-module React Native app that is live on Google Play.'),
+('What did you study?','B.Tech in Computer Science (Full Stack Web Development) from JECRC University, Jaipur, 2022 to 2026.'),
+('How can I contact you?','Email: jitendradevatwal144@gmail.com or [LinkedIn](https://linkedin.com/in/jitendra-devatwal).')]
+faq='\n'.join('<details>\n<summary><b>'+q+'</b></summary>\n<br>\n\n'+a+'\n\n</details>' for q,a in qa)
 md='\n\n'.join([
  img('header','Jitendra Devatwal, Full Stack Developer (MERN), React Native and AI integration'),
  '<p align="center">'+link('https://linkedin.com/in/jitendra-devatwal','LinkedIn')+' · '+link(mail,'Email')+'</p>',
+ head('~/ask-me'),faq,
  head('~/experience'),img('experience','Full Stack Developer Intern at Atulit Baldhama Digital Solutions, built Airvow'),
  head('~/projects'),
  block('clinic','Clinic booking platform with AI assistant',demo,[('Live demo ↗',demo)]),
