@@ -13,11 +13,6 @@
 <a href="https://github.com/jitendra-devjit/reel-maker"><img src="assets/reel.svg" width="49%" alt="reel-maker: faceless Hinglish reels" /></a>
 <a href="https://github.com/jitendra-devjit/chatApp_frontend"><img src="assets/chat.svg" width="49%" alt="Real-time chat app, MERN and Socket.io" /></a>
 
-## 🐍 REAL COMMITS, GETTING EATEN
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jitendra-devjit/jitendra-devjit/output/snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/jitendra-devjit/jitendra-devjit/output/snake.svg" width="100%" alt="Contribution snake" />
-</picture>
+<img src="assets/footer.svg" width="100%" alt="Let's build something" />
 
 </div>
