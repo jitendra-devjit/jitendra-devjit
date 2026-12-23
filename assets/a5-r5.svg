@@ -1,0 +1,6 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='120' viewBox='0 0 900 120'><style>@keyframes blink{50%{opacity:0}}.cur{animation:blink 1s steps(1) infinite}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.in{animation:in .5s ease-out both}
+@keyframes run{to{stroke-dashoffset:-1000}}.run{stroke-dasharray:140 860;animation:run 5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}.dash{stroke-dasharray:6 6;animation:dash 1s linear infinite}
+@keyframes pulse{50%{opacity:.35}}.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}.draw{stroke-dasharray:1000;animation:draw 3s ease-out both}</style><rect x='1' y='1' width='898' height='118' rx='12' fill='#0d1117' stroke='#30363d' stroke-width='1.5'/><rect x='28' y='24' width='4' height='72' rx='2' fill='#39c5cf'/><g class='in' style='animation-delay:0.1s'><text x='52' y='47' font-size='21' fill='#e6edf3' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' >B.Tech in Computer Science (Full Stack Web Development) from</text></g><g class='in' style='animation-delay:0.35s'><text x='52' y='81' font-size='21' fill='#e6edf3' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' >JECRC University, Jaipur, 2022 to 2026.</text></g></svg>
