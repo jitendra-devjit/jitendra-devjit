@@ -11,7 +11,7 @@
 <img src="assets/cafe.svg" width="49%" alt="Cafe website template with admin panel" />
 <a href="https://github.com/jitendra-devjit/needykit"><img src="assets/needykit.svg" width="49%" alt="needykit: searchable tools dashboard" /></a>
 <a href="https://github.com/jitendra-devjit/reel-maker"><img src="assets/reel.svg" width="49%" alt="reel-maker: faceless Hinglish reels" /></a>
-<a href="https://github.com/jitendra-devjit/chatApp_frontend"><img src="assets/chat.svg" width="49%" alt="Real-time chat app, MERN and Socket.io" /></a>
+<a href="https://chat-app-frontend-gamma-rust.vercel.app"><img src="assets/chat.svg" width="49%" alt="Adda chat app, live demo" /></a>
 
 <img src="assets/footer.svg" width="100%" alt="Let's build something" />
 
