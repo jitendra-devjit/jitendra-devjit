@@ -137,10 +137,12 @@ for i,((q,a),c) in enumerate(zip(qa,[G,B,P,Y,C,R]),1):
     if i==6: d+='<p align="center"><a href="mailto:jitendradevatwal144@gmail.com">Email</a> · <a href="https://linkedin.com/in/jitendra-devatwal">LinkedIn</a></p>\n'
     out.append(d+'</details>')
 faq='\n'.join(out)
+open('assets/resume-r4.svg','w').write(f"<svg xmlns='http://www.w3.org/2000/svg' width='300' height='52' viewBox='0 0 300 52'><style>{CSS}</style><rect x='1' y='1' width='298' height='50' rx='11' fill='{BAR}' stroke='{LINE}' stroke-width='1.5'/>"+rich(52,32,[('➜ ',G),('~ ',B),('open resume.pdf',FG)],17)+f"<rect class='run' pathLength='1000' x='1' y='1' width='298' height='50' rx='11' fill='none' stroke='{G}' stroke-width='2'/></svg>")
+resume='<p align="center"><a href="Jitendra_Devatwal_Resume.pdf"><img src="assets/resume-r4.svg" width="260" alt="View my resume (PDF)" /></a></p>'
 md='\n\n'.join([
  img('header','Jitendra Devatwal, Full Stack Developer (MERN), React Native and AI integration'),
  '<p align="center">'+link('https://linkedin.com/in/jitendra-devatwal','LinkedIn')+' · '+link(mail,'Email')+'</p>',
- head('~/ask-me'),faq,
+ resume,head('~/ask-me'),faq,
  head('~/experience'),img('experience','Full Stack Developer Intern at Atulit Baldhama Digital Solutions, built Airvow'),
  head('~/projects'),
  block('clinic','Clinic booking platform with AI assistant',demo,[('Live demo ↗',demo)]),
