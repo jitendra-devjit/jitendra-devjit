@@ -19,7 +19,7 @@ def rich(x,y,parts,size):
 def show(delay,body):
     return f"<g class='in' style='animation-delay:{delay}s'>{body}</g>"
 def save(name,h,body):
-    open(f'assets/{name}-r4.svg','w').write(f"<svg xmlns='http://www.w3.org/2000/svg' width='900' height='{h}' viewBox='0 0 900 {h}'><style>{CSS}</style><rect x='1' y='1' width='898' height='{h-2}' rx='12' fill='{BG}' stroke='{LINE}' stroke-width='1.5'/>{body}</svg>")
+    open(f'assets/{name}-r5.svg','w').write(f"<svg xmlns='http://www.w3.org/2000/svg' width='900' height='{h}' viewBox='0 0 900 {h}'><style>{CSS}</style><rect x='1' y='1' width='898' height='{h-2}' rx='12' fill='{BG}' stroke='{LINE}' stroke-width='1.5'/>{body}</svg>")
 def window(title):
     dots=''.join(f"<circle cx='{26+i*20}' cy='20' r='6' fill='{c}'/>" for i,c in enumerate(['#ff5f57','#febc2e','#28c840']))
     return f"<path d='M2 38V13Q2 2 13 2H887Q898 2 898 13V38Z' fill='{BAR}'/>"+dots+t(450,25,title,13,MUTED,M,"text-anchor='middle'")
@@ -56,11 +56,11 @@ def project(num,name,url,title,status,c,lines,stack):
     b+=f"<rect x='66' y='14' width='252' height='14' rx='7' fill='{BG}'/>"+t(192,24.5,url,9.5,MUTED,M,"text-anchor='middle'")
     b+=f"<clipPath id='s'><rect x='13' y='32' width='314' height='207' rx='6'/></clipPath><image x='13' y='32' width='314' height='207' preserveAspectRatio='xMidYMid slice' clip-path='url(#s)' href='data:image/jpeg;base64,{data}'/>"
     b+=t(352,46,title,24,extra="font-weight='700'")
-    b+=f"<circle class='pulse' cx='357' cy='68' r='4' fill='{c}'/>"+t(369,73,status,13.5,c,M)
+    b+=f"<circle cx='357' cy='68' r='4' fill='{c}'/>"+t(369,73,status,13.5,c,M)
     b+=t(876,73,num,30,c,M,"text-anchor='end' fill-opacity='.35' font-weight='700'")
     for i,l in enumerate(lines): b+=show(.3+i*.35,f"<path d='M353 {103+i*29}l6 5-6 5' fill='none' stroke='{c}' stroke-width='2'/>"+t(370,113+i*29,l,16.5,MUTED))
     b+=chips(352,200,stack,c)
-    b+=f"<rect class='run' pathLength='1000' x='1' y='1' width='898' height='248' rx='12' fill='none' stroke='{c}' stroke-width='2.5'/>"
+    b+=f"<rect stroke-opacity='.45' x='1' y='1' width='898' height='248' rx='12' fill='none' stroke='{c}' stroke-width='2.5'/>"
     save(name,250,b)
 
 project('01','clinic','clinic-demo-dusky-zeta.vercel.app','Clinic Booking + AI Assistant','private repo · live demo',G,['AI books and cancels visits with LLM tool calling','RAG for health FAQs, Hindi/English voice input','Live patient queue and role-based dashboard'],['React','Express','MongoDB','Gemini','Groq'])
@@ -101,7 +101,7 @@ b+=f"<text x='450' y='74' font-size='14' text-anchor='middle' {M} xml:space='pre
 b+=f"<path class='dash' d='M40 44 H 250 M 650 44 H 860' stroke='{G}' stroke-width='2' fill='none'/>"
 save('footer',96,b)
 
-img=lambda n,a:f'<img src="assets/{n}-r4.svg" width="100%" alt="{a}" />'
+img=lambda n,a:f'<img src="assets/{n}-r5.svg" width="100%" alt="{a}" />'
 link=lambda u,x:f'<a href="{u}">{x}</a>'
 demo='https://clinic-demo-dusky-zeta.vercel.app'
 chat='https://chat-app-frontend-gamma-rust.vercel.app'
@@ -126,19 +126,19 @@ for i,((q,a),c) in enumerate(zip(qa,[G,B,P,Y,C,R]),1):
     b=f"<rect x='2' y='2' width='896' height='60' rx='11' fill='{BAR}'/><rect x='2' y='14' width='5' height='36' rx='2.5' fill='{c}'/>"
     b+=rich(30,40,[('➜ ',G),('~ ',B),('ask ',MUTED),('"'+q+'"',FG)],22)
     b+=f"<rect x='776' y='15' width='100' height='34' rx='17' fill='{c}' fill-opacity='.14' stroke='{c}' stroke-opacity='.6'/>"+t(826,38,'run ▸',17,c,M,"text-anchor='middle'")
-    b+=f"<rect class='run' pathLength='1000' x='1' y='1' width='898' height='62' rx='12' fill='none' stroke='{c}' stroke-width='2' style='animation-delay:{i*.6}s'/>"
+    b+=f"<rect stroke-opacity='.45' x='1' y='1' width='898' height='62' rx='12' fill='none' stroke='{c}' stroke-width='2'/>"
     save(f'q{i}',64,b)
     lines=textwrap.wrap(a,62)
     h=52+len(lines)*34
     b=f"<rect x='28' y='24' width='4' height='{h-48}' rx='2' fill='{c}'/>"
     for n,l in enumerate(lines): b+=show(.1+n*.25,t(52,47+n*34,l,21,FG,M))
     save(f'a{i}',h,b)
-    d=f'<details>\n<summary><picture><img align="middle" width="94%" src="assets/q{i}-r4.svg" alt="{q}" /></picture></summary>\n<br>\n<p align="center"><img width="94%" src="assets/a{i}-r4.svg" alt="{a}" /></p>\n'
+    d=f'<details>\n<summary><picture><img align="middle" width="94%" src="assets/q{i}-r5.svg" alt="{q}" /></picture></summary>\n<br>\n<p align="center"><img width="94%" src="assets/a{i}-r5.svg" alt="{a}" /></p>\n'
     if i==6: d+='<p align="center"><a href="mailto:jitendradevatwal144@gmail.com">Email</a> · <a href="https://linkedin.com/in/jitendra-devatwal">LinkedIn</a></p>\n'
     out.append(d+'</details>')
 faq='\n'.join(out)
-open('assets/resume-r4.svg','w').write(f"<svg xmlns='http://www.w3.org/2000/svg' width='300' height='52' viewBox='0 0 300 52'><style>{CSS}</style><rect x='1' y='1' width='298' height='50' rx='11' fill='{BAR}' stroke='{LINE}' stroke-width='1.5'/>"+rich(52,32,[('➜ ',G),('~ ',B),('open resume.pdf',FG)],17)+f"<rect class='run' pathLength='1000' x='1' y='1' width='298' height='50' rx='11' fill='none' stroke='{G}' stroke-width='2'/></svg>")
-resume='<p align="center"><a href="Jitendra_Devatwal_Resume.pdf"><img src="assets/resume-r4.svg" width="260" alt="View my resume (PDF)" /></a></p>'
+open('assets/resume-r5.svg','w').write(f"<svg xmlns='http://www.w3.org/2000/svg' width='300' height='52' viewBox='0 0 300 52'><style>{CSS}</style><rect x='1' y='1' width='298' height='50' rx='11' fill='{BAR}' stroke='{LINE}' stroke-width='1.5'/>"+rich(52,32,[('➜ ',G),('~ ',B),('open resume.pdf',FG)],17)+f"<rect stroke-opacity='.45' x='1' y='1' width='298' height='50' rx='11' fill='none' stroke='{G}' stroke-width='2'/></svg>")
+resume='<p align="center"><a href="Jitendra_Devatwal_Resume.pdf"><img src="assets/resume-r5.svg" width="260" alt="View my resume (PDF)" /></a></p>'
 md='\n\n'.join([
  img('header','Jitendra Devatwal, Full Stack Developer (MERN), React Native and AI integration'),
  '<p align="center">'+link('https://linkedin.com/in/jitendra-devatwal','LinkedIn')+' · '+link(mail,'Email')+'</p>',
